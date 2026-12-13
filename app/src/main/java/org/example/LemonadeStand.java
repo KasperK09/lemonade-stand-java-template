@@ -7,6 +7,7 @@ public class LemonadeStand {
     private int sugar;
     private int pitchers;
     private int day;
+    private boolean hasOrb; //for the traveling orb merchent 
 
     public LemonadeStand() {
         money = 100.00;
@@ -14,6 +15,7 @@ public class LemonadeStand {
         sugar = 0;
         pitchers = 0;
         day = 1;
+        hasOrb = false;
     }
 
     public double getMoney() {
@@ -34,6 +36,14 @@ public class LemonadeStand {
 
     public int getDay() {
         return day;
+    }
+
+    public boolean hasOrb() {
+    return hasOrb;
+    }
+
+    public void buyOrb() {
+        hasOrb = true;
     }
 
     public void addIngredients(int lemons, int sugar) {
