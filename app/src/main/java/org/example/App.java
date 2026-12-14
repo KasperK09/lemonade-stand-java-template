@@ -18,6 +18,7 @@
 
             boolean playing = true;
             boolean newDay = true;
+            boolean merchantVisited = false;
 
             while (playing) {
 
@@ -34,6 +35,41 @@
                         playing = false;
                         break;
                     }
+                    // Traveling merchant visits on day 10
+                    if (stand.getDay() == 10 && !merchantVisited) {
+                        merchantVisited = true;
+
+                        System.out.println("\nA traveling merchant approaches your lemonade stand...");
+                        System.out.println("The merchant is holding a strange shiny yellow object.");
+                        System.out.println("\"The merchant speaks in a grogy voice.\"");
+                        System.out.println("\"I have something very special for you...\"");
+                        System.out.println("\"The Orb of Infinite Juice!!! Only $1.00!\"");
+                        System.out.println("\"But beware... it carries a mysterious curse.\"");
+
+                        System.out.println("Would you like to purchase the orb?");
+                        System.out.println("1. Purchase the Orb of Infinite Juice ($1.00)");
+                        System.out.println("2. Decline the offer");
+
+                        System.out.print("What would you like to do? ");
+                        int merchantChoice = scanner.nextInt();
+
+                        if (merchantChoice == 1) {
+                            if (stand.getMoney() >= 1.00) {
+                                stand.spendMoney(1.00);
+                                stand.buyOrb();
+
+                                System.out.println("\nYou purchased the Orb of Infinite Juice!");
+                                System.out.println("You now have an unlimited supply of lemon juice!");
+                            } else {
+                                System.out.println("\nYou do not have enough money to purchase the orb!");
+                                System.out.println("The merchant walks away...");
+                            }
+                        } else {
+                            System.out.println("\nYou declined the merchant's offer.");
+                            System.out.println("The merchant walks away and never returns.");
+                        }
+                    }
+
                     newDay = false;
                 }
 
