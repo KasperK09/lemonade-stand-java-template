@@ -9,6 +9,23 @@ public class SellingPhase {
     public void sellLemonade(LemonadeStand stand, PriceManager priceManager) {
 
         System.out.println("\nDay " + stand.getDay() + ": Selling Phase");
+
+        // orb curse
+        if (stand.hasOrb() && stand.getPitchers() > 0 && random.nextInt(100) < 25) {
+            System.out.println("The Orb of Infinite Juice begins to glow...");
+            System.out.println("A sinister energy spreads through your lemonade!");
+            System.out.println("All of your lemonade has turned into brine!");
+            System.out.println("Your pitchers have been ruined! You cannot sell anything today.");
+
+            stand.discardPitchers();
+
+            System.out.println("Let's get a good night's sleep and try again tomorrow!");
+            System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+
+            return;
+        }
+
+        System.out.println("\nDay " + stand.getDay() + ": Selling Phase");
         System.out.println("The customers are coming!");
 
         int customers = random.nextInt(500) + 1;
