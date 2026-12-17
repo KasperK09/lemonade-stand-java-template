@@ -26,7 +26,7 @@ public class LemonadeMaker {
 
         long sugarNeeded = (long) pitchersToMake * recipe.getSugarPerPitcher();
 
-        if (lemonsNeeded > stand.getLemons()) {
+        if (!stand.hasOrb() && lemonsNeeded > stand.getLemons()) {
             System.out.println("You do not have enough lemons!");
             return;
         }
@@ -42,11 +42,24 @@ public class LemonadeMaker {
             return;
         }
 
-        stand.useIngredients(
-                (int) lemonsNeeded, (int) sugarNeeded);
+        if (stand.hasOrb()) {
+            stand.useIngredients(0, (int) sugarNeeded);
+        } else {
+            stand.useIngredients((int) lemonsNeeded, (int) sugarNeeded);
+        }
 
         stand.addPitchers(pitchersToMake);
 
-        System.out.println("Fantastic! You used " + lemonsNeeded + " lemons, " + sugarNeeded + " cups of sugar, and " + ((long) pitchersToMake* recipe.getWaterPerPitcher()) + " cups of water to make " + pitchersToMake + " pitchers.");
+        if (stand.hasOrb()) {
+            System.out.println("Fantastic! You used infinite lemon juice, "
+                + sugarNeeded + " cups of sugar, and "
+                + ((long) pitchersToMake * recipe.getWaterPerPitcher())
+                + " cups of water to make " + pitchersToMake + " pitchers.");
+        } else {
+            System.out.println("Fantastic! You used " + lemonsNeeded + " lemons, "
+                + sugarNeeded + " cups of sugar, and "
+                + ((long) pitchersToMake * recipe.getWaterPerPitcher())
+                + " cups of water to make " + pitchersToMake + " pitchers."); //this formating is way better to read
+            }                                                                    // do it like this from now on
     }
 }

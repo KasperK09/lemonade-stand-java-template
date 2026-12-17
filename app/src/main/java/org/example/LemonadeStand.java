@@ -91,7 +91,11 @@ public class LemonadeStand {
         System.out.println("\nDay " + day + ": Preparation Phase");
         System.out.println("Let's prepare for the day!");
         System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
-        System.out.println("Lemons: " + lemons);
+        if (hasOrb) {
+            System.out.println("Lemons: Infinite (Orb of Infinite Juice)");
+        } else {
+            System.out.println("Lemons: " + lemons);
+        }
         System.out.println("Sugar (Cups): " + sugar);
         System.out.println("Water (Cups): Infinity");
         System.out.println("Current Pitchers: " + pitchers);
