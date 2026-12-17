@@ -68,6 +68,20 @@ public class LemonadeStand {
         this.sugar -= sugar;
     }
 
+    public void raccoonsSteal() {
+        int lemonsStolen = (int) Math.round(lemons * 0.5); 
+        int sugarStolen = (int) Math.round(sugar * 0.5);
+
+        lemons -= lemonsStolen;
+        sugar -= sugarStolen;
+
+    if (lemonsStolen > 0 || sugarStolen > 0) {
+        System.out.println("\nA family of raccoons raided your lemonade stand!");
+        System.out.println("They stole " + lemonsStolen + " lemons and "
+                + sugarStolen + " cups of sugar!");
+    }
+}
+
     public void nextDay() {
         day++;
     }
