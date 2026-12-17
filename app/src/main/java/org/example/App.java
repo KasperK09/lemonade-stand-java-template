@@ -35,7 +35,11 @@
                         playing = false;
                         break;
                     }
-                    // Traveling merchant visits on day 10
+
+                        //racoons steal ingredients everyday
+                    stand.raccoonsSteal();
+
+                        // Traveling merchant visits on day 10
                     if (stand.getDay() == 10 && !merchantVisited) {
                         merchantVisited = true;
 
