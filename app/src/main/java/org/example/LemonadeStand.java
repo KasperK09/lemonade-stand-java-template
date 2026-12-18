@@ -8,6 +8,7 @@ public class LemonadeStand {
     private int pitchers;
     private int day;
     private boolean hasOrb; //for the traveling orb merchent 
+    private boolean hasDefenseSystem; //raccoons
 
     public LemonadeStand() {
         money = 100.00;
@@ -16,6 +17,7 @@ public class LemonadeStand {
         pitchers = 0;
         day = 1;
         hasOrb = false;
+        hasDefenseSystem = false;
     }
 
     public double getMoney() {
@@ -46,6 +48,14 @@ public class LemonadeStand {
         hasOrb = true;
     }
 
+    public boolean hasDefenseSystem() {
+    return hasDefenseSystem;
+    }
+
+    public void buyDefenseSystem() {
+        hasDefenseSystem = true;
+    }
+
     public void addIngredients(int lemons, int sugar) {
         this.lemons += lemons;
         this.sugar += sugar;
@@ -69,6 +79,10 @@ public class LemonadeStand {
     }
 
     public void raccoonsSteal() {
+        if (hasDefenseSystem) {
+            return;
+        }
+        
         int lemonsStolen = (int) Math.round(lemons * 0.5); 
         int sugarStolen = (int) Math.round(sugar * 0.5);
 

@@ -13,6 +13,7 @@
             SellingPhase sellingPhase = new SellingPhase();
 
             double rent = 15.00;
+            double defenseSystemPrice = 50.00; //racoons
 
             System.out.println("Welcome to My Lemonade Stand!");
 
@@ -85,6 +86,7 @@
                 System.out.println("4. Make Pitchers of Lemonade");
                 System.out.println("5. Move Onto the Selling Phase");
                 System.out.println("6. Quit");
+                System.out.println("7. Purchase Raccoon Defense System ($50.00)");
 
                 System.out.print("What would you like to do? ");
 
@@ -148,6 +150,22 @@
 
                 } else if (choice == 6) {
                     playing = false;
+
+                } else if (choice == 7) {
+
+                    if (stand.hasDefenseSystem()) {
+                        System.out.println("You already own the raccoon defense system.");
+
+                    } else if (stand.getMoney() < defenseSystemPrice) {
+                        System.out.println("You do not have enough money to purchase the defense system.");
+
+                    } else {
+                        stand.spendMoney(defenseSystemPrice);
+                        stand.buyDefenseSystem();
+
+                        System.out.println("You purchased the Raccoon Defense System!!");
+                        System.out.println("Your ingredients are now protected.");
+                    }
 
                 } else {
                     System.out.println("Invalid choice.");
