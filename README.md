@@ -35,6 +35,7 @@ The two flags passed to the `run` command hide the noisy output from Gradle. You
 -This is what I added for Portfolio 3-
 
 ✨The Orb of Infinite Juice✨
+
 A traveling merchant comes bearing a yellow crystal in the shape of a lemon. It radiates a cursed energy...
 
 At the start of day 10, the player is visited by a merchant who wants to sell them the "Orb of Infinite Juice". The orb has a low price of $1, but the merchant warns the player that the orb might carry a sinister curse.
@@ -46,6 +47,7 @@ There is currently no way to get rid of the orb once it is purchased.
 ------------------------------------------------------------------------------------------------------------------------
 
 Attack of the Raccoons
+
 A family of raccoons has moved into your neighborhood, and they are looking for an easy meal. And it just so happens that your lemonade stand is full of tasty lemons and sugar!
 
 At the start of each day, a family of raccoons steals half of your remaining lemons and sugar. Round the values appropriately so that you don't have too many decimal places in your stock of supplies.
@@ -56,3 +58,16 @@ A player can only purchase the raccoon defense system one time.
 If a player has purchased the raccoon defense system, raccoons can no longer steal from their stand.
 
 No raccoons were harmed in the making of these features. We love our little trash pandas 🐼❤️
+
+------------------------------------------------------------------------------------------------------------------------
+
+Chocolate Chip Cookies
+
+You have decided to stock cookies at your lemonade stand so that customers can enjoy a tasty cookie with their drink!
+
+In the first part of each day, players can purchase chocolate chip cookies - just like they do with lemons and sugar.
+You can decide the purchase price of the cookies.
+The price of the cookies should remains constant - it does not fluctuate day by day.
+In the first part of each day, players can set the price that they want to sell chocolate chip cookies at - just like they do with cups of lemonade
+In the second part of the day (selling phase), customers should buy cookies in addition to lemonade. You get to decide how many cookies are sold!
+Any cookies that are leftover at the end of the day get eaten by your family. You don't get to carry over cookies to the next day!

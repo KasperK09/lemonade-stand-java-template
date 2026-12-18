@@ -9,6 +9,7 @@ public class LemonadeStand {
     private int day;
     private boolean hasOrb; //for the traveling orb merchent 
     private boolean hasDefenseSystem; //raccoons
+    private int cookies;
 
     public LemonadeStand() {
         money = 100.00;
@@ -18,6 +19,7 @@ public class LemonadeStand {
         day = 1;
         hasOrb = false;
         hasDefenseSystem = false;
+        cookies = 0;
     }
 
     public double getMoney() {
@@ -41,7 +43,7 @@ public class LemonadeStand {
     }
 
     public boolean hasOrb() {
-    return hasOrb;
+        return hasOrb;
     }
 
     public void buyOrb() {
@@ -49,11 +51,23 @@ public class LemonadeStand {
     }
 
     public boolean hasDefenseSystem() {
-    return hasDefenseSystem;
+        return hasDefenseSystem;
     }
 
     public void buyDefenseSystem() {
         hasDefenseSystem = true;
+    }
+
+    public int getCookies() {
+        return cookies;
+    }
+
+    public void addCookies(int amount) {
+        cookies += amount;
+    }
+
+    public void discardCookies() {
+        cookies = 0;
     }
 
     public void addIngredients(int lemons, int sugar) {
@@ -82,7 +96,7 @@ public class LemonadeStand {
         if (hasDefenseSystem) {
             return;
         }
-        
+
         int lemonsStolen = (int) Math.round(lemons * 0.5); 
         int sugarStolen = (int) Math.round(sugar * 0.5);
 
@@ -93,8 +107,8 @@ public class LemonadeStand {
         System.out.println("\nA family of raccoons raided your lemonade stand!");
         System.out.println("They stole " + lemonsStolen + " lemons and "
                 + sugarStolen + " cups of sugar!");
+        }
     }
-}
 
     public void nextDay() {
         day++;
