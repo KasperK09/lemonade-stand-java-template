@@ -333,4 +333,40 @@ public class AppTest {
         scanner.close();
     }
 
+    //raccons test
+
+    @Test
+    public void testRaccoonsCannotStealWhenInventoryIsEmpty() {
+        LemonadeStand stand = new LemonadeStand();
+
+        stand.raccoonsSteal();
+
+        assertEquals(0.0, stand.getLemons(), 0.001);
+        assertEquals(0.0, stand.getSugar(), 0.001);
+    }
+
+    @Test
+    public void testPurchaseDefenseSystem() {
+        LemonadeStand stand = new LemonadeStand();
+
+        stand.spendMoney(50.00);
+        stand.buyDefenseSystem();
+
+        assertTrue(stand.hasDefenseSystem());
+        assertEquals(50.00, stand.getMoney(), 0.001);
+    }
+
+    @Test
+    public void testDefenseSystemPreventsRaccoonsFromStealing() {
+        LemonadeStand stand = new LemonadeStand();
+
+        stand.addIngredients(10, 8);
+        stand.buyDefenseSystem();
+
+        stand.raccoonsSteal();
+
+        assertEquals(10.0, stand.getLemons(), 0.001);
+        assertEquals(8.0, stand.getSugar(), 0.001);
+    }
+
 }
