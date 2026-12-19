@@ -278,4 +278,59 @@ public class AppTest {
         assertTrue(stand.isGameOver());
     }
 
+    //orb tests
+
+        @Test
+    public void testPurchaseOrb() {
+        LemonadeStand stand = new LemonadeStand();
+
+        stand.spendMoney(1.00);
+        stand.buyOrb();
+
+        assertTrue(stand.hasOrb());
+        assertEquals(99.00, stand.getMoney(), 0.001);
+    }
+
+    @Test
+    public void testOrbAllowsMakingPitchersWithoutLemons() {
+        LemonadeStand stand = new LemonadeStand();
+        Recipe recipe = new Recipe();
+        LemonadeMaker maker = new LemonadeMaker();
+
+        stand.buyOrb();
+        stand.addIngredients(0, 20);
+        recipe.setRecipe(3, 2, 1);
+
+        Scanner scanner = new Scanner("5\n");
+        maker.makePitchers(scanner, stand, recipe);
+
+        assertEquals(0, stand.getLemons(), 0.001);
+        assertEquals(10, stand.getSugar(), 0.001);
+        assertEquals(5, stand.getPitchers());
+
+        scanner.close();
+    }
+
+    @Test
+    public void testOrbDoesNotConsumeLemons() {
+        LemonadeStand stand = new LemonadeStand();
+
+        stand.buyOrb();
+        stand.addIngredients(10, 10);
+
+        Recipe recipe = new Recipe();
+        LemonadeMaker maker = new LemonadeMaker();
+
+        recipe.setRecipe(2, 2, 1);
+
+        Scanner scanner = new Scanner("2\n");
+        maker.makePitchers(scanner, stand, recipe);
+
+        assertEquals(10, stand.getLemons(), 0.001);
+        assertEquals(6, stand.getSugar(), 0.001);
+        assertEquals(2, stand.getPitchers());
+
+        scanner.close();
+    }
+
 }
