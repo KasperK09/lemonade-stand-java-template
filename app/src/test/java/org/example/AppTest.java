@@ -369,4 +369,64 @@ public class AppTest {
         assertEquals(8.0, stand.getSugar(), 0.001);
     }
 
+    //cookies test 
+        @Test
+    public void testStartingCookieInventory() {
+        LemonadeStand stand = new LemonadeStand();
+
+        assertEquals(0, stand.getCookies());
+    }
+
+    @Test
+    public void testPurchaseCookies() {
+        LemonadeStand stand = new LemonadeStand();
+
+        stand.addCookies(10);
+
+        assertEquals(10, stand.getCookies());
+    }
+
+    @Test
+    public void testAddMoreCookies() {
+        LemonadeStand stand = new LemonadeStand();
+
+        stand.addCookies(10);
+        stand.addCookies(5);
+
+        assertEquals(15, stand.getCookies());
+    }
+
+    @Test
+    public void testDiscardLeftoverCookies() {
+        LemonadeStand stand = new LemonadeStand();
+
+        stand.addCookies(10);
+        stand.discardCookies();
+
+        assertEquals(0, stand.getCookies());
+    }
+
+    @Test
+    public void testCookiePurchasePrice() {
+        assertEquals(0.50, PriceManager.COOKIE_COST, 0.001);
+    }
+
+    @Test
+    public void testSetCookieSellingPrice() {
+        PriceManager priceManager = new PriceManager();
+
+        priceManager.setCookiePrice(1.25);
+
+        assertEquals(1.25, priceManager.getCookiePrice(), 0.001);
+    }
+
+    @Test
+    public void testNegativeCookiePriceIsRejected() {
+        PriceManager priceManager = new PriceManager();
+
+        priceManager.setCookiePrice(1.50);
+        priceManager.setCookiePrice(-1.00);
+
+        assertEquals(1.50, priceManager.getCookiePrice(), 0.001);
+    }
 }
