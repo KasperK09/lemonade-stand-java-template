@@ -1,4 +1,3 @@
-
 package org.example;
 
 import java.util.Random;
@@ -9,6 +8,8 @@ public class PriceManager {
     private double price;
     private int lemonPrice;
     private int sugarPrice; 
+    private double cookiePrice;
+    public static final double COOKIE_COST = 0.50;
 
     private Random random = new Random();
 
@@ -17,6 +18,8 @@ public class PriceManager {
 
         lemonPrice = 100;
         sugarPrice = 50;
+
+        cookiePrice = 0.00;
     }
 
     public void setPrice(Scanner scanner) {
@@ -54,6 +57,19 @@ public class PriceManager {
 
     public double getSugarPrice() {
         return sugarPrice / 100.0;
+    }
+
+    public double getCookiePrice() {
+    return cookiePrice;
+    }
+
+    public void setCookiePrice(double cookiePrice) {
+        if (cookiePrice < 0) {
+            System.out.println("Cookie price cannot be negative!");
+        } else {
+            this.cookiePrice = cookiePrice;
+            System.out.printf("Cookie price set to $%.2f%n", cookiePrice);
+        }
     }
 
     

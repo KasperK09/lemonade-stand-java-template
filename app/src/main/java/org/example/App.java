@@ -87,6 +87,7 @@
                 System.out.println("5. Move Onto the Selling Phase");
                 System.out.println("6. Quit");
                 System.out.println("7. Purchase Raccoon Defense System ($50.00)");
+                System.out.println("8. Set Cookie Price");
 
                 System.out.print("What would you like to do? ");
 
@@ -102,15 +103,21 @@
                     System.out.print("How many cups of sugar do you want to buy? ");
                     int sugarToBuy = scanner.nextInt();
 
-                    if (lemonsToBuy < 0 || sugarToBuy < 0) {
+                    System.out.print("How many chocolate chip cookies do you want to buy? ");
+                    int cookiesToBuy = scanner.nextInt();
+
+                    if (lemonsToBuy < 0 || sugarToBuy < 0 || cookiesToBuy < 0) {
                         System.out.println("You cannot buy negative ingredients!");
                     } else {
-                        double cost = (lemonsToBuy * priceManager.getLemonPrice())+ (sugarToBuy * priceManager.getSugarPrice());
+                        double cost = (lemonsToBuy * priceManager.getLemonPrice())
+                            + (sugarToBuy * priceManager.getSugarPrice()
+                            + (cookiesToBuy * PriceManager.COOKIE_COST)); 
 
                         if (cost > stand.getMoney()) {
                             System.out.println("You do not have enough money!");
                         } else {
                             stand.addIngredients(lemonsToBuy, sugarToBuy);
+                            stand.addCookies(cookiesToBuy);
                             stand.spendMoney(cost);
 
                             System.out.println("Great! Transaction complete!");
@@ -166,6 +173,12 @@
                         System.out.println("You purchased the Raccoon Defense System!!");
                         System.out.println("Your ingredients are now protected.");
                     }
+                    
+                } else if (choice == 8) {
+                    System.out.print("How much do you want to charge for each cookie? $");
+                    double newCookiePrice = scanner.nextDouble();
+
+                    priceManager.setCookiePrice(newCookiePrice);
 
                 } else {
                     System.out.println("Invalid choice.");
