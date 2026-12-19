@@ -78,7 +78,7 @@
                     newDay = false;
                 }
 
-                stand.displayStatus(priceManager.getPrice());
+                stand.displayStatus(priceManager.getPrice(), priceManager.getCookiePrice());
 
                 System.out.println("1. Purchase Ingredients");
                 System.out.println("2. Tweak the Recipe");
@@ -173,7 +173,7 @@
                         System.out.println("You purchased the Raccoon Defense System!!");
                         System.out.println("Your ingredients are now protected.");
                     }
-                    
+
                 } else if (choice == 8) {
                     System.out.print("How much do you want to charge for each cookie? $");
                     double newCookiePrice = scanner.nextDouble();

@@ -129,7 +129,7 @@ public class LemonadeStand {
     
 
 
-    public void displayStatus(double price) {
+    public void displayStatus(double price, double cookiePrice) {
         System.out.println("\nDay " + day + ": Preparation Phase");
         System.out.println("Let's prepare for the day!");
         System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
@@ -143,5 +143,7 @@ public class LemonadeStand {
         System.out.println("Current Pitchers: " + pitchers);
         System.out.printf("Price per Cup: $%.2f%n", price);
         System.out.printf("Cash: $%.2f%n", money);
+        System.out.println("Chocolate Chip Cookies: " + cookies);
+        System.out.printf("Cookie Price: $%.2f%n", cookiePrice);
     }
 }
